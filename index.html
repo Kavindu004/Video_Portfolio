@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Portfolio</title>
+    <!-- Tailwind CSS for modern layout structure -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        .modal {
+            transition: opacity 0.25s ease;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header Section -->
+    <header class="border-b border-slate-800 bg-slate-900/50 backdrop-blur sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div>
+                <h1 class="text-xl font-bold tracking-tight text-emerald-400">VIDEO PORTFOLIO</h1>
+            </div>
+            <p class="text-sm text-slate-400 font-medium">Curated Insights & Personal Reflection</p>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-6 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolio-grid">
+            <!-- JavaScript dynamically injects the cards here -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 bg-slate-950 py-6 text-center text-sm text-slate-500">
+        &copy; 2026 Video Portfolio. All rights reserved.
+    </footer>
+
+    <!-- Details Modal Popup -->
+    <div id="details-modal" class="modal opacity-0 pointer-events-none fixed inset-0 z-50 overflow-y-auto bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 max-w-3xl w-full rounded-2xl max-h-[90vh] overflow-y-auto shadow-2xl transform scale-95 transition-transform duration-300" id="modal-container">
+            
+            <!-- Sticky Modal Header -->
+            <div class="sticky top-0 bg-slate-900/90 backdrop-blur border-b border-slate-800 px-6 py-4 flex justify-between items-start z-10">
+                <div>
+                    <span id="modal-speaker" class="text-xs font-semibold tracking-wider text-emerald-400 uppercase"></span>
+                    <h2 id="modal-title" class="text-xl font-bold mt-1 text-white"></h2>
+                </div>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 p-2 rounded-lg transition-colors cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Modal Content Body -->
+            <div class="p-6 space-y-6 text-slate-300">
+                <!-- Meta Links & Details -->
+                <div class="flex flex-wrap gap-4 text-xs text-slate-400 border-b border-slate-800/50 pb-4">
+                    <div><span class="font-medium text-slate-500">Platform:</span> <span id="modal-platform"></span></div>
+                    <div><span class="font-medium text-slate-500">Accessed:</span> <span id="modal-date"></span></div>
+                    <div><span class="font-medium text-slate-500">Link:</span> <a id="modal-link" href="#" target="_blank" class="text-emerald-400 hover:underline inline-flex items-center gap-1">Watch Video &rarr;</a></div>
+                </div>
+
+                <!-- Summary Section -->
+                <div>
+                    <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-400 mb-2">Summary</h3>
+                    <p id="modal-summary" class="leading-relaxed bg-slate-950/40 p-4 rounded-xl border border-slate-800/50 text-sm md:text-base"></p>
+                </div>
+
+                <!-- Split Block Layout for Opinion & Growth -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-emerald-950/10 border border-emerald-900/30 p-4 rounded-xl">
+                        <h3 class="text-sm font-semibold uppercase tracking-wider text-emerald-400 mb-2">My Opinion</h3>
+                        <p id="modal-opinion" class="text-sm leading-relaxed text-slate-300"></p>
+                    </div>
+                    <div class="bg-blue-950/10 border border-blue-900/30 p-4 rounded-xl">
+                        <h3 class="text-sm font-semibold uppercase tracking-wider text-blue-400 mb-2">Reflective Growth</h3>
+                        <p id="modal-growth" class="text-sm leading-relaxed text-slate-300"></p>
+                    </div>
+                </div>
+
+                <!-- Vocabulary Lists -->
+                <div>
+                    <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-400 mb-3">New Vocabulary</h3>
+                    <div id="modal-vocab" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Content Injected Via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Data Setup and Logic Engine -->
+    <script>
+        // Comprehensive Dataset Mapping Content from "Black and White Simple Geometric Content Creator Student Portfolio (3).pdf"
+        const portfolioData = [
+            {
+                id: 1,
+                title: "Mark Rober's $60 Million Science Experiment",
+                speaker: "Mark Rober",
+                platform: "TED YouTube Channel",
+                dateAccessed: "07 June 2026",
+                link: "https://youtu.be/RDFGkBE2O50?si=eLnXvC-xhgSf3Y-A",
+                thumbnail: "https://img.youtube.com/vi/RDFGkBE2O50/maxresdefault.jpg", 
+                summary: "Mark Rober, a former NASA engineer turned science communicator, argues that science education needs to be more engaging. Using a liquid nitrogen and ping pong ball demonstration, he illustrates how memorable, exciting experiences make learning stick a method he calls 'hiding the vegetables' (sneaking real education into fun content). He draws on his YouTube work to show that curiosity and entertainment are powerful motivators, and that traditional teaching fails students by being too theory heavy and disconnected from real-world application. He also highlights the lasting influence great teachers can have. The talk culminates in his announcement of a free science curriculum for grades 3-8, developed over two years with a team of educators. It includes videos, presentations, hands on experiments, and teacher resources all free, forever despite costing around $60 million to produce. His ultimate mission is to spark curiosity and inspire the next generation of scientists and problem solvers.",
+                opinion: "I found the talk inspiring and engaging. Mark Rober explains science in a fun and simple way, encouraging students to learn through hands-on experiments and develop an interest in science and innovation.",
+                growth: "This talk taught me that learning becomes more effective when it is practical and enjoyable. I learned that curiosity is an important skill for solving real-world problems. The talk also inspired me to be more creative and confident when facing challenges.",
+                vocabulary: [
+                    { word: "Visceral", definition: "Creating a strong emotional response" },
+                    { word: "Curiosity", definition: "A strong desire to learn or know something" },
+                    { word: "Experiment", definition: "A scientific test" },
+                    { word: "Inspire", definition: "To motivate someone to do something" },
+                    { word: "Curriculum", definition: "A course of study taught in schools" }
+                ]
+            },
+            {
+                id: 2,
+                title: "How Live Streaming Can Save Wildlife",
+                speaker: "Maya Higa",
+                platform: "TED",
+                dateAccessed: "09 June 2026",
+                link: "https://youtu.be/-YwzCOVeLEE",
+                thumbnail: "https://img.youtube.com/vi/-YwzCOVeLEE/maxresdefault.jpg",
+                summary: "In this TED Talk, Maya Higa explains how she uses live streaming and social media to promote wildlife conservation and educate people about animals. She shares her journey from working as a zookeeper to becoming a content creator who reaches millions of viewers online. While caring for an injured red tailed hawk named Bean, she realized that platforms like Twitch could be used to teach people about wildlife and conservation. At the age of 22, Maya founded Alveus Sanctuary, a virtual wildlife sanctuary that uses live streaming cameras to allow people around the world to observe rescued animals at any time. Through this innovative approach, she has raised more than $7.5 million for conservation projects and reached over 250 million people. Maya also discusses her future goal of breeding endangered wolves and reintroducing them into the wild. She believes that making conservation accessible and engaging can inspire more people to protect wildlife and the environment.",
+                opinion: "I found this TED Talk inspiring and informative. Maya Higa shows that social media can be used for positive purposes, not only for entertainment. Her creative approach to wildlife conservation demonstrates how technology can help educate people and encourage them to care about the environment. I admire her dedication to protecting animals and making conservation accessible to everyone.",
+                growth: "This talk taught me that social media can be a powerful tool for education and environmental awareness. I learned that conservation efforts can reach more people when information is shared through platforms that young people already use. Maya's story inspired me to think about how technology can be used to solve real-world problems and make a positive impact on society.",
+                vocabulary: [
+                    { word: "Conservation", definition: "The protection of nature and wildlife" },
+                    { word: "Sanctuary", definition: "A safe place for animals" },
+                    { word: "Rehabilitation", definition: "The process of helping injured animals recover" },
+                    { word: "Endangered Species", definition: "Animals that are at risk of extinction" },
+                    { word: "Live Streaming", definition: "Broadcasting video over the internet in real time" }
+                ]
+            },
+            {
+                id: 3,
+                title: "The Future of Self-Driving Cars",
+                speaker: "Tekedra Mawakana (Co-CEO of Waymo)",
+                platform: "TED",
+                dateAccessed: "09 June 2026",
+                link: "https://youtu.be/Gqy1E5piq1w?si=KZRUNfaBA-1SA7Bg",
+                thumbnail: "https://img.youtube.com/vi/Gqy1E5piq1w/maxresdefault.jpg",
+                summary: "In this TED2026 conversation, Tekedra Mawakana, Co-CEO of Waymo, discusses how self-driving cars can make roads safer and improve transportation. She explains that Waymo's autonomous vehicles have driven over 170 million miles and have significantly fewer serious accidents than human drivers. The company is expanding its services to more cities and plans to operate internationally in the future. Mawakana also highlights how autonomous vehicles could help create smarter cities by reducing the need for parking spaces and improving public transportation. She acknowledges concerns about job displacement but explains that new opportunities are being created in technology, maintenance, and fleet operations. Overall, the talk shows how self-driving technology can contribute to a safer, more efficient, and sustainable future.",
+                opinion: "I found this TED Talk informative and thought-provoking. It showed how technology can be used to solve real-world problems such as road accidents and traffic congestion. I was impressed by the safety data presented by Waymo and the company's commitment to preparing workers for future job opportunities. The talk helped me understand both the benefits and challenges of autonomous vehicle technology.",
+                growth: "This talk taught me that technological innovation can improve public safety and reshape the way people travel. I learned that self-driving vehicles are not only about convenience but also about reducing accidents and creating smarter cities. The discussion also helped me realize the importance of adapting to technological change and developing new skills for future careers.",
+                vocabulary: [
+                    { word: "Autonomous Vehicle", definition: "A vehicle that can operate without a human driver" },
+                    { word: "Fleet", definition: "A group of vehicles operated by a company" },
+                    { word: "Mobility", definition: "The ability to move or travel easily" },
+                    { word: "Infrastructure", definition: "The basic systems and facilities of a city or organization" },
+                    { word: "Workforce Development", definition: "Training and education programs that prepare people for jobs" },
+                    { word: "Logistics", definition: "The management of transportation and operations" },
+                    { word: "Sustainable", definition: "Able to continue without harming the future" },
+                    { word: "Innovation", definition: "A new idea, method, or technology" }
+                ]
+            },
+            {
+                id: 4,
+                title: "Breaking Old Habits and Changing Your Life",
+                speaker: "Dr. Joe Dispenza",
+                platform: "On Purpose with Jay Shetty",
+                dateAccessed: "10 June 2026",
+                link: "https://youtu.be/4qykb6jKXdo",
+                thumbnail: "https://img.youtube.com/vi/4qykb6jKXdo/maxresdefault.jpg",
+                summary: "In this episode of On Purpose, Dr. Joe Dispenza explains how people can transform their lives by changing their thoughts, emotions, and daily habits. He believes that many people repeat the same thoughts every day, which keeps them stuck in old patterns and prevents personal growth. To create a better future, individuals need to focus on who they want to become rather than who they were in the past. Dr. Dispenza also discusses the importance of meditation and self-awareness. He explains that meditation helps people recognize negative habits and gain control over their minds. By imagining future goals and practicing positive behaviors mentally, people can gradually create lasting change. Overall, the conversation highlights how consistent effort, patience, and a positive mindset can help individuals achieve personal transformation.",
+                opinion: "I found this discussion inspiring and practical. It helped me understand how our thoughts and habits influence our daily lives. I especially liked the idea that positive change begins with changing our mindset. The conversation encouraged me to be more aware of my habits and focus on personal growth.",
+                growth: "This episode taught me that personal transformation starts with self-awareness. I learned that repeating negative thoughts can limit progress while positive thinking and consistent effort can help create a better future. It also showed me the importance of patience and discipline when working toward personal goals.",
+                vocabulary: [
+                    { word: "Meditation", definition: "A practice that helps calm and focus the mind" },
+                    { word: "Self-awareness", definition: "Understanding your own thoughts and feelings" },
+                    { word: "Transformation", definition: "A major positive change" },
+                    { word: "Persistence", definition: "Continuing to work toward a goal despite difficulties" },
+                    { word: "Personal Growth", definition: "The process of improving oneself" }
+                ]
+            },
+            {
+                id: 5,
+                title: "The Power of One More",
+                speaker: "Ed Mylett",
+                platform: "On Purpose with Jay Shetty",
+                dateAccessed: "12 June 2026",
+                link: "https://youtu.be/siNNCI6JAjk",
+                thumbnail: "https://img.youtube.com/vi/siNNCI6JAjk/maxresdefault.jpg",
+                summary: "In this episode of On Purpose Ed Mylett discusses the idea of 'The Power of One More' which means taking one extra step making one more effort or persisting for one more day to achieve success. He explains that personal growth does not come from huge changes but from small, consistent actions over time. Mylett also encourages people to stop being controlled by their past experiences and instead focus on their future goals and vision. He shares how challenges and difficult experiences can help people grow and inspire others. He emphasizes the importance of staying patient focusing on the process rather than immediate results and regularly checking whether your goals still match your current values. Overall the discussion highlights how small daily actions can lead to significant long-term success.",
+                opinion: "I found this discussion motivating and practical. The idea of doing 'one more' seems simple but it can make a big difference in achieving goals. I liked how Ed Mylett explained that success comes from consistency rather than perfection. His message encouraged me to stay committed even when progress seems slow.",
+                growth: "This episode taught me that success is built through small daily efforts. I learned that setbacks and challenges are part of the journey and should not stop me from moving forward. The discussion also reminded me to focus on my future goals instead of being limited by past mistakes.",
+                vocabulary: [
+                    { word: "Persistence", definition: "Continuing to work toward a goal despite difficulties" },
+                    { word: "Mindset", definition: "A person's way of thinking" },
+                    { word: "Growth", definition: "The process of improving and developing" },
+                    { word: "Commitment", definition: "Being dedicated to a goal or task" },
+                    { word: "Outcome", definition: "The final result of an action" }
+                ]
+            },
+            {
+                id: 6,
+                title: "Kendall Jenner on Mental Health, Boundaries, and Finding Balance",
+                speaker: "Kendall Jenner",
+                platform: "On Purpose with Jay Shetty",
+                dateAccessed: "12 June 2026",
+                link: "https://youtu.be/ZjIRYn7x8sk",
+                thumbnail: "https://img.youtube.com/vi/ZjIRYn7x8sk/maxresdefault.jpg",
+                summary: "In this episode of On Purpose Kendall Jenner shares her experiences with mental health, self-discovery, and maintaining balance in a demanding career. She reflects on her childhood explaining how her love for animals and simple moments helped shape her personality. Despite living a public life she still values peace, privacy, and spending time away from pressure. Kendall discusses the importance of setting boundaries and prioritizing her well-being. She explains that focusing on her own happiness allows her to better support others. She also talks about handling criticism by trusting herself instead of seeking validation from other people. Throughout the conversation, Kendall shares how grief, self-love, and remembering her younger self have helped her grow. Overall the discussion highlights the importance of mental health, self-acceptance, and living a balanced life.",
+                opinion: "I found this conversation honest and inspiring. Kendall Jenner showed that even successful people face challenges with mental health and self-confidence. I especially liked her message about setting boundaries and focusing on personal well being. Her experiences encouraged me to value selfcare and not depend too much on the opinions of others.",
+                growth: "This episode taught me the importance of selflove and maintaining a healthy balance in life. I learned that setting boundaries is necessary for protecting mental health and achieving long-term happiness. The discussion also reminded me that personal growth comes from understanding yourself and staying true to your values.",
+                vocabulary: [
+                    { word: "Boundary", definition: "A limit that protects your time, energy, or well-being" },
+                    { word: "Validation", definition: "Approval or acceptance from others" },
+                    { word: "Self-discovery", definition: "Learning more about yourself" },
+                    { word: "Compassion", definition: "Kindness and understanding toward others or yourself" },
+                    { word: "Grief", definition: "Deep sadness caused by loss" },
+                    { word: "Well-being", definition: "A person's overall health and happiness" },
+                    { word: "Balance", definition: "Maintaining a healthy mix of different parts of life" },
+                    { word: "Meditation", definition: "A practice used to relax and focus the mind" }
+                ]
+            },
+            {
+                id: 7,
+                title: "The Fragility of Democracy and the Rise of Autocracy",
+                speaker: "Anne Applebaum",
+                platform: "The Diary of a CEO",
+                dateAccessed: "13 June 2026",
+                link: "https://youtu.be/kwEtOyaFhCA?si=8a832nIjWs0luxgy",
+                thumbnail: "https://img.youtube.com/vi/kwEtOyaFhCA/maxresdefault.jpg",
+                summary: "In this episode of On Purpose, Anne Applebaum discusses the challenges facing modern democracies and the rise of authoritarian governments around the world. She explains that democracies do not usually collapse suddenly instead they often weaken gradually when important institutions such as courts, elections, and public services lose their independence. Applebaum also describes how some world leaders cooperate and share strategies to maintain power and influence public opinion. She highlights the impact of social media, technology and misinformation on society and explains why citizens should pay attention to these issues. Throughout the conversation she emphasizes that democracy can only remain strong when people stay informed think critically and actively participate in protecting democratic values and institutions.",
+                opinion: "I found this discussion informative and thought provoking. It helped me understand that democracy should not be taken for granted and that citizens have a responsibility to stay informed about social and political issues. I also found the discussion about technology and misinformation very relevant in today's world.",
+                growth: "This episode taught me the importance of critical thinking and civic responsibility. I learned that strong institutions and active citizen participation are essential for maintaining democracy. The conversation encouraged me to pay more attention to current events and understand how political decisions can affect society.",
+                vocabulary: [
+                    { word: "Democracy", definition: "A system of government where people choose their leaders" },
+                    { word: "Autocracy", definition: "A system of government controlled by one person or a small group" },
+                    { word: "Institution", definition: "An established organization that serves a public purpose" },
+                    { word: "Corruption", definition: "Dishonest or illegal behavior by people in power" },
+                    { word: "Misinformation", definition: "False or misleading information" },
+                    { word: "Liberty", definition: "The freedom to think, act, and speak freely" },
+                    { word: "Civic Responsibility", definition: "The duty of citizens to contribute to society" },
+                    { word: "Critical Thinking", definition: "The ability to analyze information carefully and logically" }
+                ]
+            },
+            {
+                id: 8,
+                title: "Professor Robert Pape on the US-Iran Conflict and Global Security",
+                speaker: "Robert Pape",
+                platform: "The Diary of a CEO",
+                dateAccessed: "13 June 2026",
+                link: "https://youtu.be/pDKlaJM_vys",
+                thumbnail: "https://img.youtube.com/vi/pDKlaJM_vys/maxresdefault.jpg",
+                summary: "In this episode of The Diary of a CEO Professor Robert Pape discusses the growing tensions between the United States and Iran and the risks of further military escalation. He explains that efforts to weaken Iran through military action have not achieved their intended goals and may have strengthened Iran's influence in the region. According to Pape the conflict has entered a dangerous stage that could lead to wider instability if not managed carefully. The discussion also explores the global effects of the conflict including rising oil prices, economic pressure on many countries and changes in international relationships. Pape emphasizes that military solutions alone are unlikely to resolve the situation and argues that diplomacy is necessary to prevent a larger conflict. Overall the interview highlights the importance of careful decision making and international cooperation in maintaining global peace and security.",
+                opinion: "I found this interview informative and thought provoking. It helped me understand how conflicts between countries can affect the global economy and international stability. I was particularly interested in the discussion about diplomacy and how peaceful solutions can sometimes be more effective than military action.",
+                growth: "This interview taught me the importance of understanding global issues from different perspectives. I learned that international conflicts can have far reaching effects beyond the countries directly involved. The discussion encouraged me to think critically about world events and the role of diplomacy in resolving disputes.",
+                vocabulary: [
+                    { word: "Escalation", definition: "An increase in the seriousness or intensity of a conflict" },
+                    { word: "Diplomacy", definition: "Managing international relations through discussion and negotiation" },
+                    { word: "Geopolitics", definition: "The influence of geography and politics on international affairs" },
+                    { word: "Stability", definition: "A state of balance and security" },
+                    { word: "Conflict", definition: "A serious disagreement or struggle" },
+                    { word: "Sanctions", definition: "Restrictions imposed by one country on another" },
+                    { word: "Alliance", definition: "A partnership between countries for mutual benefit" },
+                    { word: "Containment", definition: "Efforts to prevent the spread of influence or conflict" }
+                ]
+            },
+            {
+                id: 9,
+                title: "Kevin Hart on Success, Business, and Leadership",
+                speaker: "Kevin Hart",
+                platform: "The Diary of a CEO",
+                dateAccessed: "14 June 2026",
+                link: "https://youtu.be/5sCGZAcXKWg?si=mIh1FkN5mmzYNR6e",
+                thumbnail: "https://img.youtube.com/vi/5sCGZAcXKWg/maxresdefault.jpg",
+                summary: "In this episode of The Diary of a CEO Kevin Hart shares his journey from a struggling comedian to a successful entrepreneur. He explains that success did not happen overnight and that he spent many years working hard to improve his skills before achieving recognition. Hart emphasizes the importance of persistence, dedication, and continuous learning. He also discusses how asking questions and admitting what you do not know can help people grow and learn from experts. Beyond entertainment Hart explains how he built successful business partnerships and created long-term opportunities through his company. Throughout the conversation, he highlights the importance of leadership, responsibility, and supporting family. Overall the interview shows that success comes from hard work, humility and a willingness to keep improving.",
+                opinion: "I found this interview very motivating and inspiring. Kevin Hart's story shows that success requires patience, effort and determination. I especially liked his advice about asking questions and learning from others instead of pretending to know everything. His experiences encouraged me to stay focused on my goals and continue improving myself.",
+                growth: "This interview taught me that success is a long term process that requires persistence and hard work. I learned that being open to learning and accepting advice from others can help us grow faster. The discussion also reminded me that leadership involves responsibility, discipline and helping those around us.",
+                vocabulary: [
+                    { word: "Persistence", definition: "Continuing to work toward a goal despite difficulties" },
+                    { word: "Entrepreneur", definition: "A person who starts and manages a business" },
+                    { word: "Accountability", definition: "Taking responsibility for one's actions" },
+                    { word: "Dedication", definition: "Strong commitment to a task or goal" },
+                    { word: "Humility", definition: "The quality of being modest and willing to learn" },
+                    { word: "Partnership", definition: "A relationship between people or organizations working together" },
+                    { word: "Sustainable", definition: "Able to continue successfully over a long period" }
+                ]
+            },
+            {
+                id: 10,
+                title: "Professor Steve Keen on the Global Impact of the US-Iran Conflict",
+                speaker: "Steve Keen",
+                platform: "The Diary of a CEO",
+                dateAccessed: "14 June 2026",
+                link: "https://youtu.be/PUO51DoSEqk?si=bkS6KfAwJlL9tION",
+                thumbnail: "https://img.youtube.com/vi/PUO51DoSEqk/maxresdefault.jpg",
+                summary: "In this episode of The Diary of a CEO Professor Steve Keen discusses the possible consequences of the conflict involving the United States, Israel and Iran. He explains that the conflict could affect not only energy supplies but also global food production because important trade routes are at risk. According to Keen disruptions in energy and fertilizer supplies could have serious effects on the world economy and people's daily lives. The discussion also explores the impact of artificial intelligence and automation on future jobs. Keen believes that many jobs may change or disappear due to technological advances making it important for societies to prepare for these changes. He encourages people to become more self sufficient and think about long term solutions to economic and environmental challenges. Overall the interview highlights the connection between global conflicts, economic stability and the future of technology.",
+                opinion: "I found this interview very informative and eye opening. It helped me understand how international conflicts can affect economies, food supplies and everyday life around the world. I was also interested in the discussion about artificial intelligence and its impact on future employment.",
+                growth: "This interview taught me that global events are closely connected to economic and social stability. I learned the importance of understanding international issues and preparing for future technological changes. The discussion encouraged me to think more critically about how world events can influence our daily lives.",
+                vocabulary: [
+                    { word: "Economy", definition: "The system of producing and using goods and services" },
+                    { word: "Fertilizer", definition: "A substance used to help plants grow" },
+                    { word: "Automation", definition: "The use of technology to perform tasks automatically" },
+                    { word: "Self-sufficiency", definition: "The ability to provide for one's own needs" },
+                    { word: "Conflict", definition: "A serious disagreement or struggle between groups or countries" },
+                    { word: "Stability", definition: "A condition of being steady and secure" },
+                    { word: "Globalization", definition: "The increasing connection and interaction between countries worldwide" }
+                ]
+            }
+        ];
+
+        // Generator logic to build layout cards dynamically 
+        const grid = document.getElementById('portfolio-grid');
+        portfolioData.forEach(video => {
+            const card = document.createElement('div');
+            card.className = "bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:border-slate-700 transition-all duration-300 cursor-pointer group flex flex-col";
+            card.setAttribute('onclick', `openModal(${video.id})`);
+            
+            card.innerHTML = `
+                <div class="relative overflow-hidden aspect-video bg-slate-950">
+                    <img src="${video.thumbnail}" alt="${video.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-75 group-hover:opacity-100">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-60"></div>
+                    <div class="absolute bottom-3 left-3 bg-slate-900/90 text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded border border-slate-800 text-slate-300">
+                        ${video.platform}
+                    </div>
+                </div>
+                <div class="p-5 flex flex-col flex-grow justify-between space-y-4">
+                    <div>
+                        <span class="text-xs font-semibold text-emerald-400 tracking-wide uppercase">${video.speaker}</span>
+                        <h3 class="text-base font-bold text-white mt-1 group-hover:text-emerald-300 transition-colors line-clamp-2">${video.title}</h3>
+                    </div>
+                    <div class="text-xs text-slate-400 flex items-center justify-between border-t border-slate-800/80 pt-3">
+                        <span class="font-medium group-hover:text-emerald-400 transition-colors">View Deep Insights &rarr;</span>
+                        <span class="text-slate-500">${video.dateAccessed}</span>
+                    </div>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+
+        // Controller Actions for Details View (Modal Popup)
+        const modal = document.getElementById('details-modal');
+        const modalContainer = document.getElementById('modal-container');
+
+        function openModal(id) {
+            const data = portfolioData.find(v => v.id === id);
+            if(!data) return;
+
+            document.getElementById('modal-title').innerText = data.title;
+            document.getElementById('modal-speaker').innerText = data.speaker;
+            document.getElementById('modal-platform').innerText = data.platform;
+            document.getElementById('modal-date').innerText = data.dateAccessed;
+            document.getElementById('modal-summary').innerText = data.summary;
+            document.getElementById('modal-opinion').innerText = data.opinion;
+            document.getElementById('modal-growth').innerText = data.growth;
+            
+            const linkElement = document.getElementById('modal-link');
+            linkElement.href = data.link;
+
+            // Generate Vocabulary Block Components
+            const vocabContainer = document.getElementById('modal-vocab');
+            vocabContainer.innerHTML = '';
+            data.vocabulary.forEach(v => {
+                const item = document.createElement('div');
+                item.className = "bg-slate-950/60 border border-slate-800 p-3 rounded-xl";
+                item.innerHTML = `<strong class="text-emerald-400 block text-sm font-semibold">${v.word}</strong><span class="text-xs text-slate-400 mt-0.5 block">${v.definition}</span>`;
+                vocabContainer.appendChild(item);
+            });
+
+            // Trigger Modal Visual States
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modalContainer.classList.remove('scale-95');
+            modalContainer.classList.add('scale-100');
+            document.body.style.overflow = 'hidden'; // Lock primary viewport scroll
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modalContainer.classList.remove('scale-100');
+            modalContainer.classList.add('scale-95');
+            document.body.style.overflow = ''; // Release primary viewport scroll
+        }
+
+        // Close on backdrop masking click
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) closeModal();
+        });
+    </script>
+</body>
+</html>
